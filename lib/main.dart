@@ -1,6 +1,14 @@
 import 'package:material_ui/material_ui.dart';
+import "package:supabase_flutter/supabase_flutter.dart";
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://jvdmounvzzqfxjnqmend.supabase.co',
+    publishableKey: 'sb_publishable_3n5kze3wSKGXTKH6-LUNSg_A-zduUK2',
+  );
+
   runApp(const MyApp());
 }
 
@@ -28,7 +36,7 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
