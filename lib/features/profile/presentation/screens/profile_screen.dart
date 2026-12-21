@@ -1,0 +1,258 @@
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../providers/profile_providers.dart';
+import '../../../auth/presentation/providers/auth_providers.dart';
+
+class ProfileScreen extends ConsumerWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final profileAsync = ref.watch(myProfileProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('My Profile'),
+        centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'Logout',
+            onPressed: () => _logout(context, ref),
+          ),
+        ],
+      ),
+      body: profileAsync.when(
+        loading: () => const Center(
+          child: CircularProgressIndicator(),
+        ),
+        error: (error, stackTrace) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.error_outline,
+                  size: 48,
+                  color: Colors.red,
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Unable to load profile',
+                  style: TextStyle(fontSize: 18),
+                ),
+                const SizedBox(height: 8),
+                Text(error.toString()),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => ref.invalidate(myProfileProvider),
+                  child: const Text('Try Again'),
+                ),
+              ],
+            ),
+          ),
+        ),
+        data: (profile) {
+          if (profile == null) {
+            return const Center(
+              child: Padding(
+                padding: EdgeInsets.all(24),
+                child: Text(
+                  'No profile found. Please complete your profile setup.',
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            );
+          }
+
+          return _buildProfileContent(profile);
+        },
+      ),
+    );
+  }
+
+  Widget _buildProfileContent(Map<String, dynamic> profile) {
+    final displayName = profile['display_name'] ?? 'FitnessStriker User';
+    final email = profile['email'] ?? 'No email available';
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 20),
+
+          // Profile header
+          const CircleAvatar(
+            radius: 48,
+            child: Icon(Icons.person, size: 55),
+          ),
+
+          const SizedBox(height: 16),
+
+          Text(
+            displayName.toString(),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 6),
+
+          Text(
+            email.toString(),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.grey,
+              fontSize: 14,
+            ),
+          ),
+
+          const SizedBox(height: 32),
+
+          const Text(
+            'Personal Information',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          _profileCard([
+            _profileItem('Date of Birth', profile['birth_date']),
+            _profileItem('Sex', profile['sex']),
+          ]),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            'Fitness Information',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          _profileCard([
+            _profileItem('Height', profile['height_cm'] == null
+                ? null
+                : '${profile['height_cm']} cm'),
+            _profileItem('Weight', profile['weight_kg'] == null
+                ? null
+                : '${profile['weight_kg']} kg'),
+            _profileItem('Activity Level', profile['activity_level']),
+          ]),
+
+          const SizedBox(height: 24),
+
+          const Text(
+            'Account Information',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          _profileCard([
+            _profileItem(
+              'Created At',
+              _formatDate(profile['created_at']),
+            ),
+            _profileItem('User ID', profile['id']),
+          ]),
+
+          const SizedBox(height: 32),
+
+          ElevatedButton.icon(
+            onPressed: null,
+            icon: const Icon(Icons.edit),
+            label: const Text('Edit Profile (Coming Soon)'),
+          ),
+
+          const SizedBox(height: 12),
+
+          OutlinedButton.icon(
+            onPressed: null,
+            icon: const Icon(Icons.logout),
+            label: const Text('Logout'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _profileCard(List<Widget> children) {
+    return Card(
+      elevation: 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 8,
+        ),
+        child: Column(children: children),
+      ),
+    );
+  }
+
+  Widget _profileItem(String label, dynamic value) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.grey,
+          fontSize: 13,
+        ),
+      ),
+      subtitle: Text(
+        value?.toString() ?? 'Not provided',
+        style: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+
+  String _formatDate(dynamic value) {
+    if (value == null) return 'Not available';
+
+    final date = DateTime.tryParse(value.toString());
+
+    if (date == null) return value.toString();
+
+    return '${date.day}/${date.month}/${date.year}';
+  }
+
+  Future<void> _logout(BuildContext context, WidgetRef ref) async {
+    try {
+      await ref.read(authRepositoryProvider).logout();
+
+      ref.invalidate(myProfileProvider);
+
+      if (context.mounted) {
+        context.go('/login');
+      }
+    } catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Logout failed: $error'),
+          ),
+        );
+      }
+    }
+  }
+}
