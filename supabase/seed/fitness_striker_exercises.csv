@@ -1,0 +1,100 @@
+﻿name,muscle_group,equipment,category,instructions
+Barbell Bench Press,Chest,Barbell & Bench Press Rack,Strength,"Lie on the bench with feet planted. Lower the bar under control to the mid-chest, then press upward."
+Dumbbell Bench Press,Chest,Dumbbells & Flat Bench,Strength,"Lie on a bench holding dumbbells above the chest. Lower them beside the chest, then press upward."
+Incline Barbell Bench Press,Chest,Barbell & Incline Bench Press Rack,Strength,"Set the bench to a slight incline. Lower the bar to the upper chest, then press upward."
+Incline Dumbbell Press,Chest,Dumbbells & Incline Bench,Strength,"Lie on an inclined bench. Lower dumbbells beside the upper chest, then press upward."
+Decline Bench Press,Chest,Barbell & Decline Bench Press Rack,Strength,"Lie on a decline bench. Lower the bar toward the lower chest, then press upward."
+Dumbbell Fly,Chest,Dumbbells & Flat Bench,Strength,"Lie on a flat bench with a slight bend in the elbows. Open the arms, then bring the dumbbells together above the chest."
+Cable Chest Fly,Chest,Cable Machine & Handles,Strength,Stand between cable handles. Bring the hands together in front of the chest with a controlled arc.
+Push-Up,Chest,Bodyweight,Strength,"Start in a high plank. Lower the chest toward the floor while keeping the body aligned, then push back up."
+Machine Chest Press,Chest,Chest Press Machine,Strength,"Adjust the seat so handles align with mid-chest. Press forward, then return slowly."
+Pec Deck,Chest,Pec Deck Machine,Strength,"Sit with arms positioned on the pads. Bring the pads together, then return with control."
+Pull-Up,Back,Pull-Up Bar,Strength,"Hang from a bar with an overhand grip. Pull the chest toward the bar, then lower with control."
+Chin-Up,Back,Pull-Up Bar,Strength,"Hang with an underhand grip. Pull upward until the chin clears the bar, then lower steadily."
+Lat Pulldown,Back,Cable Machine & Lat-Bar,Strength,"Sit at the pulldown station. Pull the bar toward the upper chest, then extend the arms slowly."
+Barbell Bent-Over Row,Back,Barbell,Strength,"Hinge at the hips with a neutral back. Pull the bar toward the lower ribs, then lower it."
+One-Arm Dumbbell Row,Back,Dumbbells,Strength,"Support one hand on a bench. Pull the dumbbell toward the hip, then lower under control."
+Seated Cable Row,Back,Cable Machine & Lever,Strength,"Sit upright with arms extended. Pull the handle toward the torso, then return slowly."
+Dumbbell Chest-Supported Row,Back,Dumbbells,Strength,"Lie chest-down on an incline bench. Row the dumbbells toward the ribs, then lower."
+T-Bar Row,Back,T-Bar Machine,Strength,"Brace the torso and pull the T-bar handle toward the chest, then lower steadily."
+Straight-Arm Pulldown,Back,Cable Machine & Rope/Straight Bar,Strength,"Stand facing a high cable with arms nearly straight. Pull the bar toward the thighs, then return."
+Back Extension,Back,Roman Chair,Strength,"Position hips on the pad. Raise the torso until aligned with the legs, then lower carefully."
+Overhead Press,Shoulders,Barbell,Strength,"Stand with the bar at shoulder height. Press overhead without leaning back, then lower."
+Seated Dumbbell Shoulder Press,Shoulders,Dumbbells,Strength,"Sit upright with dumbbells at shoulder level. Press overhead, then lower slowly."
+Arnold Press,Shoulders,Dumbbells,Strength,Start with palms facing you at shoulder height. Rotate palms forward while pressing overhead.
+Dumbbell Lateral Raise,Shoulders,Dumbbells,Strength,"Raise dumbbells out to the sides to about shoulder height, keeping a slight elbow bend."
+Cable Lateral Raise,Shoulders,Cable Machine & Hand cuff/Handle,Strength,"Raise the cable handle out to the side with a controlled motion, then lower."
+Dumbbell Front Raise,Shoulders,Dumbbells,Strength,"Raise dumbbells in front to shoulder height, then lower without swinging."
+Reverse Pec Deck,Shoulders,Pec Deck Machine,Strength,"Face the machine pad and move the handles outward, squeezing the rear shoulders."
+Face Pull,Shoulders,Cable Machine & Rope,Strength,"Pull the rope toward face level with elbows high, then extend arms slowly."
+Barbell Shrug,Shoulders,Barbell,Strength,"Hold the bar at arm's length. Raise shoulders toward ears, pause, then lower."
+Dumbbell Shrug,Shoulders,Dumbbells,Strength,"Hold dumbbells by the sides. Lift shoulders vertically, then lower under control."
+Barbell Biceps Curl,Biceps,Barbell,Strength,"Keep elbows near the sides. Curl the bar toward the shoulders, then lower slowly."
+Dumbbell Biceps Curl,Biceps,Dumbbells,Strength,"Curl dumbbells toward the shoulders while keeping upper arms still, then lower."
+Hammer Curl,Biceps,Dumbbells,Strength,"Hold dumbbells with palms facing inward. Curl toward the shoulders, then lower."
+Preacher Curl,Biceps,Preacher bench,Strength,"Rest upper arms on the preacher pad. Curl the weight upward, then lower fully with control."
+Concentration Curl,Biceps,Dumbbell,Strength,"Sit and brace the elbow against the inner thigh. Curl the dumbbell, then lower slowly."
+Cable Biceps Curl,Biceps,Cable Machine & Straight Bar/Handle,Strength,"Stand facing a low cable. Curl the handle toward the shoulders, then return steadily."
+Incline Dumbbell Curl,Biceps,Dumbbells,Strength,Sit on an incline bench with arms hanging. Curl dumbbells without moving the upper arms.
+EZ-Bar Curl,Biceps,EZ-Bar,Strength,"Hold the EZ-bar with a comfortable grip. Curl toward the shoulders, then lower slowly."
+Close-Grip Bench Press,Triceps,Barbell & Flat Bench Press Rack,Strength,Use a shoulder-width grip. Lower the bar to the chest and press upward while keeping elbows controlled.
+Triceps Pushdown,Triceps,Cable Machine & Rope/Straight Bar,Strength,"Keep elbows by the torso. Push the cable handle down until arms extend, then return."
+Overhead Triceps Extension,Triceps,Dumbbell/Cable machine & Rope,Strength,"Hold a dumbbell overhead. Bend the elbows to lower it behind the head, then extend."
+Skull Crusher,Triceps,EZ-Bar,Strength,"Lie on a bench and bend the elbows to lower the bar toward the forehead, then extend."
+Bench Dip,Triceps,Bench,Strength,"Place hands on a stable bench. Bend elbows to lower the body a comfortable distance, then press up."
+Triceps Kickback,Triceps,Dumbbells,Strength,"Hinge forward with upper arms beside the torso. Extend elbows backward, then return."
+Barbell Back Squat,Legs,Barbell & Squat Rack,Strength,"Set the bar securely across the upper back. Sit between the hips and knees, then stand while maintaining balance."
+Barbell Front Squat,Legs,Barbell,Strength,"Rest the bar across the front shoulders. Squat with an upright torso, then stand."
+Goblet Squat,Legs,Dumbbell,Strength,"Hold a dumbbell at the chest. Squat between the knees, then stand with control."
+Leg Press,Legs,Leg Press Machine,Strength,"Place feet on the platform. Lower it until knees are comfortably bent, then press without locking knees."
+Leg Extension,Legs,Leg Extension Machine,Strength,"Sit with the pad above the ankles. Extend the knees, pause, then lower slowly."
+Lying Leg Curl,Legs,Leg Curl Machine,Strength,"Lie face down with the pad above the heels. Curl heels toward the hips, then lower."
+Seated Leg Curl,Legs,Leg Curl Machine,Strength,"Sit with the pad above the ankles. Bend the knees to pull the pad down, then return."
+Romanian Deadlift,Legs,Barbell,Strength,"Hold the bar in front of the thighs. Hinge at the hips while keeping the back neutral, then stand."
+Conventional Deadlift,Legs,Barbell,Strength,"Stand with the bar over mid-foot. Hinge and bend knees to grip it, then stand while keeping it close."
+Bulgarian Split Squat,Legs,Dumbbells & A Bench,Strength,"Place the rear foot on a bench. Lower into a split squat, then drive through the front foot."
+Walking Lunge,Legs,Dumbbells,Strength,Step forward and lower both knees comfortably. Push through the front foot and repeat on the other side.
+Reverse Lunge,Legs,Bodyweight,Strength,Step one foot backward and lower into a lunge. Push through the front foot to return.
+Step-Up,Legs,Bench,Strength,"Place one foot on a stable platform. Drive through that foot to stand, then step down carefully."
+Hack Squat,Legs,Hack Squat Machine,Strength,"Position shoulders under the pads. Lower into a squat, then press back up smoothly."
+Standing Calf Raise,Legs,Calf Raise Machine,Strength,"Rise onto the balls of the feet, pause briefly, then lower heels through a comfortable range."
+Seated Calf Raise,Legs,Seated Calf Raise Machine,Strength,"Raise heels while seated, pause at the top, then lower slowly."
+Hip Thrust,Glutes,Barbell & A Bench,Strength,"Rest upper back on a bench. Drive hips upward until torso and thighs align, then lower."
+Glute Bridge,Glutes,Bodyweight,Strength,"Lie on your back with knees bent. Lift hips by squeezing the glutes, then lower."
+Cable Glute Kickback,Glutes,Cable Machine & Ankle cuff,Strength,"With an ankle strap attached, extend one leg backward without arching the lower back."
+Hip Abduction,Glutes,Hip Abduction Machine,Strength,"Sit with knees against the pads. Press legs outward, then return slowly."
+Hip Adduction,Legs,Hip Adduction Machine,Strength,"Sit with legs apart against the pads. Bring legs inward, then return with control."
+Kettlebell Swing,Glutes,Kettlebell,Strength,"Hinge at the hips and swing the kettlebell forward using hip drive, keeping arms relaxed."
+Cable Pull-Through,Glutes,Cable Machine & Rope,Strength,"Face away from a low cable and hinge at the hips. Drive hips forward to stand, then hinge back."
+Plank,Core,Bodyweight,Strength,Support the body on forearms and toes. Keep the body in a straight line and breathe steadily.
+Side Plank,Core,Bodyweight,Strength,Support the body on one forearm and the side of one foot. Keep hips lifted and aligned.
+Crunch,Core,Bodyweight,Strength,"Lie on your back with knees bent. Curl shoulders toward the pelvis, then lower slowly."
+Reverse Crunch,Core,Bodyweight,Strength,"Lie on your back with knees bent. Curl hips gently off the floor, then lower with control."
+Hanging Knee Raise,Core,Pull-Up Bar,Strength,"Hang from a bar and raise knees toward the torso without swinging, then lower."
+Cable Crunch,Core,Cable Machine & Rope,Strength,Kneel facing a high cable. Curl the torso downward by contracting the abdominal muscles.
+Russian Twist,Core,Bodyweight,Strength,Sit with knees bent and torso slightly reclined. Rotate the torso side to side under control.
+Dead Bug,Core,Bodyweight,Strength,"Lie on your back with arms raised and knees bent. Extend opposite arm and leg, then alternate."
+Mountain Climber,Core,Bodyweight,Cardio,Start in a high plank. Alternate driving knees toward the chest at a steady pace.
+Bicycle Crunch,Core,Bodyweight,Strength,Lie on your back and alternate bringing each elbow toward the opposite knee.
+Burpee,Full Body,Bodyweight,Cardio,"From standing, squat and place hands down, step or jump to plank, return to squat, then stand."
+Jumping Jack,Full Body,Bodyweight,Cardio,"Jump feet apart while raising arms overhead, then return to the starting position."
+Treadmill Running,Full Body,Treadmill,Cardio,Run or jog on the treadmill at a controlled pace suited to your fitness level.
+Stationary Cycling,Legs,Exercise Bike,Cardio,"Pedal smoothly on a stationary bike while maintaining a comfortable, steady effort."
+Rowing Machine,Full Body,Rowing Machine,Cardio,"Drive with the legs, lean back slightly, and pull the handle toward the torso; reverse smoothly."
+Elliptical Trainer,Full Body,Elliptical Machine,Cardio,Move the pedals in a smooth elliptical motion while maintaining an upright posture.
+Jump Rope,Full Body,Jump Rope,Cardio,"Turn the rope with the wrists and make small, light jumps as the rope passes beneath the feet."
+High Knees,Full Body,Bodyweight,Cardio,"Jog in place while alternately lifting knees, using a controlled rhythm."
+Box Jump,Legs,Plyometric Box,Cardio,"Use a stable box. Jump onto it with a balanced landing, stand, then step down carefully."
+Walking,Full Body,Bodyweight,Cardio,Walk at a comfortable pace with an upright posture and natural arm swing.
+Cat-Cow Stretch,Full Body,Bodyweight,Mobility,"On hands and knees, gently alternate arching and rounding the spine with the breath."
+Child's Pose,Back,Bodyweight,Mobility,"Kneel and sit hips toward heels while reaching arms forward, staying within a comfortable range."
+World's Greatest Stretch,Full Body,Bodyweight,Mobility,"From a lunge position, place one hand down and rotate the other arm upward; switch sides."
+Standing Quad Stretch,Legs,Bodyweight,Mobility,"Stand tall, hold one ankle behind you, and gently bring the heel toward the glutes."
+Hamstring Stretch,Legs,Bodyweight,Mobility,Extend one leg and hinge gently at the hips until a mild stretch is felt behind the thigh.
+Chest Doorway Stretch,Chest,Bodyweight,Mobility,Place forearms on a doorway and step forward gently until a mild chest stretch is felt.
+Thoracic Rotation,Back,Bodyweight,Mobility,"On hands and knees, place one hand behind the head and rotate the elbow upward, then return."
+Shoulder Pass-Through,Shoulders,Resistance Band,Mobility,"Hold a band with a wide grip and slowly move it overhead and behind, within a comfortable range."
+Ankle Rocks,Legs,Bodyweight,Mobility,"In a half-kneeling position, move the front knee gently forward over the toes while keeping the heel down."
+90/90 Hip Switch,Glutes,Bodyweight,Mobility,Sit with knees bent in a 90/90 position and rotate both knees from side to side under control.
+Bird Dog,Core,Bodyweight,Strength,"Start on hands and knees. Extend opposite arm and leg while keeping the torso steady, then switch sides."
+Bodyweight Squat,Legs,Bodyweight,Strength,"Stand with feet about shoulder-width apart. Sit hips back and bend knees, then stand while keeping balance."

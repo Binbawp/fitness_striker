@@ -6,6 +6,8 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/profile/presentation/screens/profile_setup_screen.dart';
+import '../../features/exercises/presentation/screens/exercise_list_screen.dart';
+import '../../features/auth/presentation/providers/auth_providers.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
@@ -31,6 +33,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/profile',
         builder: (context, state) => const ProfileScreen(),
       ),
+      GoRoute(
+        path: '/exercises',
+        builder: (context, state) => const ExerciseListScreen(),
+      ),
     ],
   );
 
@@ -39,20 +45,29 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class HomePage extends StatelessWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authStateProvider);
+
+    final currentUser = authState.when(
+      data: (state) => state.session?.user,
+      loading: () => null,
+      error: (error, stackTrace) => null,
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('FitnessStriker'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.person),
-            tooltip: 'My Profile',
-            onPressed: () => context.go('/profile'),
-          ),
+          if (currentUser != null)
+            IconButton(
+              icon: const Icon(Icons.person),
+              tooltip: 'My Profile',
+              onPressed: () => context.go('/profile'),
+            ),
         ],
       ),
       body: Center(
@@ -69,14 +84,24 @@ class HomePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: () => context.go('/login'),
-              child: const Text('Login'),
-            ),
-            ElevatedButton(
-              onPressed: () => context.go('/register'),
-              child: const Text('Register'),
-            ),
+
+            if (currentUser == null) ...[
+              ElevatedButton(
+                onPressed: () => context.go('/login'),
+                child: const Text('Login'),
+              ),
+
+              ElevatedButton(
+                onPressed: () => context.go('/register'),
+                child: const Text('Register'),
+              ),
+            ] else ...[
+              ElevatedButton.icon(
+                onPressed: () => context.go('/exercises'),
+                icon: const Icon(Icons.fitness_center),
+                label: const Text('Exercise Library'),
+              ),
+            ],
           ],
         ),
       ),
