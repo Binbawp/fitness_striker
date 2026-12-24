@@ -8,6 +8,7 @@ import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/profile/presentation/screens/profile_setup_screen.dart';
 import '../../features/exercises/presentation/screens/exercise_list_screen.dart';
 import '../../features/auth/presentation/providers/auth_providers.dart';
+import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
@@ -36,6 +37,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/exercises',
         builder: (context, state) => const ExerciseListScreen(),
+      ),
+      GoRoute(
+        path: '/edit-profile',
+        builder: (context, state) => const EditProfileScreen(),
       ),
     ],
   );

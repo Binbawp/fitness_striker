@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,18 +11,17 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(myProfileProvider);
+    final user = ref.watch(currentUserProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Profile'),
         centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Logout',
-            onPressed: () => _logout(context, ref),
-          ),
-        ],
+        title: const Text('My Profile'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back to Home',
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: profileAsync.when(
         loading: () => const Center(
@@ -57,27 +55,31 @@ class ProfileScreen extends ConsumerWidget {
           ),
         ),
         data: (profile) {
-          if (profile == null) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text(
-                  'No profile found. Please complete your profile setup.',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
-          }
-
-          return _buildProfileContent(profile);
+          return _buildProfileContent(
+            context,
+            ref,
+            profile ?? {},
+            email: user?.email,
+            displayName: user?.userMetadata?['display_name']?.toString(),
+            userId: user?.id,
+            authCreatedAt: user?.createdAt,
+          );
         },
       ),
     );
   }
 
-  Widget _buildProfileContent(Map<String, dynamic> profile) {
-    final displayName = profile['display_name'] ?? 'FitnessStriker User';
-    final email = profile['email'] ?? 'No email available';
+  Widget _buildProfileContent(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, dynamic> profile, {
+    String? email,
+    String? displayName,
+    String? userId,
+    String? authCreatedAt,
+  }) {
+    final name = profile['display_name'] ?? displayName ?? '—';
+    final userEmail = profile['email'] ?? email ?? '—';
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -95,7 +97,7 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 16),
 
           Text(
-            displayName.toString(),
+            name.toString(),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 24,
@@ -106,7 +108,7 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 6),
 
           Text(
-            email.toString(),
+            userEmail.toString(),
             textAlign: TextAlign.center,
             style: const TextStyle(
               color: Colors.grey,
@@ -168,25 +170,32 @@ class ProfileScreen extends ConsumerWidget {
           _profileCard([
             _profileItem(
               'Created At',
-              _formatDate(profile['created_at']),
+              _formatDate(profile['created_at'] ?? authCreatedAt),
             ),
-            _profileItem('User ID', profile['id']),
+            _profileItem(
+              'User ID',
+              profile['id'] ?? userId,
+            ),
           ]),
 
           const SizedBox(height: 32),
 
           ElevatedButton.icon(
-            onPressed: null,
+            onPressed: () => context.go('/edit-profile'),
             icon: const Icon(Icons.edit),
-            label: const Text('Edit Profile (Coming Soon)'),
+            label: const Text('Edit Profile'),
           ),
 
           const SizedBox(height: 12),
 
           OutlinedButton.icon(
-            onPressed: null,
+            onPressed: () => _logout(context, ref),
             icon: const Icon(Icons.logout),
             label: const Text('Logout'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.red,
+              side: const BorderSide(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -217,7 +226,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
       ),
       subtitle: Text(
-        value?.toString() ?? 'Not provided',
+        value?.toString() ?? '—',
         style: const TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w500,
@@ -227,7 +236,7 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   String _formatDate(dynamic value) {
-    if (value == null) return 'Not available';
+    if (value == null) return '—';
 
     final date = DateTime.tryParse(value.toString());
 

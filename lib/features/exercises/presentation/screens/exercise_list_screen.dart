@@ -1,14 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../providers/exercise_providers.dart';
 import '../../data/models/exercise.dart';
 
-class ExerciseListScreen extends ConsumerWidget {
+class ExerciseListScreen extends ConsumerStatefulWidget {
   const ExerciseListScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ExerciseListScreen> createState() =>
+      _ExerciseListScreenState();
+}
+
+class _ExerciseListScreenState extends ConsumerState<ExerciseListScreen> {
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
     final exercisesAsync = ref.watch(exercisesProvider);
     final muscleGroupsAsync = ref.watch(muscleGroupsProvider);
     final selectedMuscleGroup =
@@ -16,8 +32,13 @@ class ExerciseListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Exercise Library'),
         centerTitle: true,
+        title: const Text('Exercise Library'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back to Home',
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: Column(
         children: [
@@ -25,6 +46,7 @@ class ExerciseListScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
+              controller: _searchController,
               onChanged: (value) {
                 ref
                     .read(exerciseSearchQueryProvider.notifier)
@@ -36,6 +58,8 @@ class ExerciseListScreen extends ConsumerWidget {
                 suffixIcon: IconButton(
                   icon: const Icon(Icons.clear),
                   onPressed: () {
+                    _searchController.clear();
+
                     ref
                         .read(
                           exerciseSearchQueryProvider.notifier,

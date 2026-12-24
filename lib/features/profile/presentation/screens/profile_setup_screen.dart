@@ -114,12 +114,21 @@ class _ProfileSetupScreenState
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Set Up Your Profile'),
         centerTitle: true,
+        title: const Text('Set Up Your Profile'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: 'Back to Home',
+          onPressed: () => context.go('/'),
+        ),
       ),
       body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+        child: ScrollConfiguration(
+          behavior: ScrollConfiguration.of(context).copyWith(
+            scrollbars: false,
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 450),
             child: Form(
@@ -356,6 +365,7 @@ class _ProfileSetupScreenState
           ),
         ),
       ),
+    ),
     );
   }
 }

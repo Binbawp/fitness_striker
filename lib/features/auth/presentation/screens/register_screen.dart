@@ -103,7 +103,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Create Account'),
+        centerTitle: true,
+        title: const Text('FitnessStriker'),
+        leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            tooltip: 'Back to Home',
+            onPressed: () => context.go('/'),
+        ),
       ),
       body: Center(
         child: SingleChildScrollView(
